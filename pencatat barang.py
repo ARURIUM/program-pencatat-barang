@@ -1,4 +1,5 @@
 # Fungsi
+import csv
 
 def pil_outer():
     pilihan_outer = input(
@@ -125,40 +126,43 @@ def f_kjumlah():
     else:
         print("Barang tidak ada")
 
-# Dictionary sementara
+def simpan_csv(data):
+    with open("data.csv", "w", newline="", encoding="utf-8") as file:
+        fieldnames = ["id_barang", "nama", "jumlah", "harga"]
 
-my_dict = {
-    "089686598018" : {
-        "nama" : "Chitato Kecil Sapi Panggang",
-        "jumlah" : 3,
-        "harga" : 2000
-    },
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
 
-    "089686605037" : {
-        "nama" : "Jetz Coklat",
-        "jumlah" : 5,
-        "harga" : 1500
-    },
+        writer.writeheader()
 
-    "089686732009" : {"nama" : "Chitato Lite Rumput Laut",
-        "jumlah" : 4,
-        "harga" : 2000
-    },
+        for id_barang, detail in data.items():
+            writer.writerow({
+                "id_barang": id_barang,
+                "nama": detail["nama"],
+                "jumlah": detail["jumlah"],
+                "harga": detail["harga"]
+            })
 
-    "8888166994430" : {
-        "nama" : "Walens Choco Soes",
-        "jumlah" : 1,
-        "harga" : 1500
-    },
+def baca_csv():
+    data = {}
 
-    "8994834003370" : {
-        "nama" : "Tictac Crunchy Stick",
-        "jumlah" : 2,
-        "harga" : 1500
-    },
-}
+    with open("data.csv", "r", newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+
+        for row in reader:
+            data[row["id_barang"]] = {
+                "nama": row["nama"],
+                "jumlah": int(row["jumlah"]),
+                "harga": int(row["harga"])
+            }
+
+    return data
 
 # Main
+try:
+    my_dict = baca_csv()
+except FileNotFoundError:
+    my_dict = {}
+
 pilihan_out = pil_outer()
 
 while pilihan_out != "X":
@@ -168,23 +172,27 @@ while pilihan_out != "X":
         pilihan_in = pil_inner()
         if pilihan_in == "T":
             f_tjumlah()
+            simpan_csv(my_dict)
         elif pilihan_in == "K":
             f_kjumlah()
+            simpan_csv(my_dict)
         elif pilihan_in == "X":
             print()
             print()
         else :
-            print(f"opsi invalid, {pilihan_in}")
+            print(f"opsi {pilihan_in} invalid")
         print()
 
     # menambahkan barang baru
     elif pilihan_out == "T":
         f_tbarang()
+        simpan_csv(my_dict)
         print()
 
     # menghapus barang yg sudah ada
     elif pilihan_out == "H":
         f_hbarang()
+        simpan_csv(my_dict)
         print()
 
     else:
