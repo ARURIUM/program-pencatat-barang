@@ -106,6 +106,25 @@ def f_tjumlah():
     else:
         print("Barang tidak ada")
 
+def f_kjumlah():
+    attemp = 3
+    id_barang = input("Masukan ID barang : ")
+    if id_barang in my_dict:
+        while attemp > 0:
+            try:
+                temp_jumlah = int(input("Masukkan jumlah: "))
+                my_dict[id_barang]["jumlah"] -= temp_jumlah
+                print(f"{my_dict[id_barang]["nama"]} kurang {temp_jumlah} Unit")
+                break
+            except ValueError:
+                attemp = attemp - 1
+                if attemp == 0:
+                    print("percobaan habis, silakan ulang dari awal")
+                    return
+                else :
+                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attemp}")
+    else:
+        print("Barang tidak ada")
 
 # Dictionary sementara
 
@@ -151,7 +170,7 @@ while pilihan_out != "X":
         if pilihan_in == "T":
             f_tjumlah()
         elif pilihan_in == "K":
-            print("Fungsi Kurang belum tersedia")
+            f_kjumlah()
         elif pilihan_in == "X":
             print()
             print()
