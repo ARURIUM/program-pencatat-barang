@@ -281,8 +281,43 @@ def baca_csv():
 
     return data
 
-def f_cari():
-    print("fungsi cari")
+def f_cari1(a, b):
+    # menghitung panjang string
+    panjang_a = len(a)
+    panjang_b = len(b)
+
+    # membuat outer list dan inner list sebagai matriks
+    ls_out = []
+    for i in range(panjang_a + 1):
+        ls_in = []
+        for j in range(panjang_b + 1):
+            ls_in.append(0)
+        ls_out.append(ls_in)
+
+    # initialize kolom pertama dan baris pertama matriks
+    for i in range(panjang_a + 1):
+        ls_out[i][0] = i
+    for j in range(panjang_b + 1):
+        ls_out[0][j] = j
+
+    for i in range(1, panjang_a + 1):
+        for j in range(1, panjang_b + 1):
+
+            # membandingkan karakter
+            if a[i - 1] == b[j - 1]:
+                biaya = 0
+            else:
+                biaya = 1
+
+            # menghitung nilai terkecil dari :
+            ls_out[i][j] = min(
+                ls_out[i - 1][j] + 1, # penghapusan
+                ls_out[i][j - 1] + 1, # penyisipan
+                ls_out[i - 1][j - 1] + biaya # substitusi
+            )
+
+    # mengembalikan jarak
+    return ls_out[panjang_a][panjang_b]
 
 # --- Main ---
 
