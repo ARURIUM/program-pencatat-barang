@@ -117,14 +117,14 @@ def f_tbarang():
             return
 
         # memperbarui barang
-        temp_list = {id_barang : {
+        temp_dict = {id_barang : {
             "nama" : nama,
             "jumlah" : jumlah,
             "harga" : harga
             }
         }
-        my_dict.update(temp_list)
-        print(f"berhasil!,ditambahkan :\nID = {temp_list[id_barang]} \nnama = {temp_list[id_barang]["nama"]}\njumlah = {temp_list[id_barang]["jumlah"]}\nharga = {temp_list[id_barang]["harga"]}")
+        my_dict.update(temp_dict)
+        print(f"berhasil!,ditambahkan :\nID = {temp_dict[id_barang]} \nnama = {temp_dict[id_barang]["nama"]}\njumlah = {temp_dict[id_barang]["jumlah"]}\nharga = {temp_dict[id_barang]["harga"]}")
 
 def f_hbarang():
     attempt = 3
