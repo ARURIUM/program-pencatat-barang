@@ -11,22 +11,27 @@ def pil_outer():
 def pil_inner():
     # input jumlah barang
     pilihan_inner = input(
-        "jumlah barang : di Tambah [T] / di Kurang [K] / Keluar [X]"
+        "jumlah barang : di Tambah [T] / di Kurang [K] / batal [X]"
     )
     pilihan_inner = pilihan_inner.upper()
     return pilihan_inner
 
 def f_tbarang():
-    # deklarasi awal variabel
     attempt_jum = 3
     attempt_har = 3
     jumlah = None
     harga = None
 
+    id_barang = input("Masukan ID baru (batal [X]) : ")
+
+    # opsi membatalkan
+    if id_barang == "X" or id_barang == "x":
+        print("dibatalkan")
+        return
+
     # validasi jika barang sudah ada
-    id_barang = input("Masukan ID baru : ")
     if id_barang in my_dict:
-        print("barang sudah ada")
+        print("gagal!, barang sudah ada")
         return
 
     # menambahkan barang baru
@@ -48,6 +53,7 @@ def f_tbarang():
                         return
                     else:
                         print(f"jumlah tidak boleh negatif! silakan coba lagi. percobaan tersisa: {attempt_jum}")
+                        print()
 
                     continue
                 break
@@ -60,6 +66,7 @@ def f_tbarang():
                     return
                 else :
                     print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt_jum}")
+                    print()
         if jumlah is None:
             return
 
@@ -78,6 +85,7 @@ def f_tbarang():
                         return
                     else:
                         print(f"harga tidak boleh nol! silakan coba lagi. percobaan tersisa: {attempt_har}")
+                        print()
 
                     continue
 
@@ -90,6 +98,7 @@ def f_tbarang():
                         return
                     else:
                         print(f"harga tidak boleh negatif! silakan coba lagi. percobaan tersisa: {attempt_har}")
+                        print()
 
                     continue
                 break
@@ -102,6 +111,8 @@ def f_tbarang():
                     return
                 else :
                     print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt_har}")
+                    print()
+
         if harga is None:
             return
 
@@ -113,25 +124,42 @@ def f_tbarang():
             }
         }
         my_dict.update(temp_list)
-        print(f"telah ditambahkan :\nID = {temp_list[id_barang]} \nnama = {temp_list[id_barang]["nama"]}\njumlah = {temp_list[id_barang]["jumlah"]}\nharga = {temp_list[id_barang]["harga"]}")
+        print(f"berhasil!,ditambahkan :\nID = {temp_list[id_barang]} \nnama = {temp_list[id_barang]["nama"]}\njumlah = {temp_list[id_barang]["jumlah"]}\nharga = {temp_list[id_barang]["harga"]}")
 
 def f_hbarang():
+    attempt = 3
     id_barang = input("Masukan ID barang : ")
 
     # kasus jika barang tdk ketemu
     if id_barang not in my_dict:
-        print("barang tidak ada")
+        print("gagal!, barang tidak ada")
         return
 
     #kasus jika barang ketemu
     else :
-        print(f"Ketemu!, {id_barang} {my_dict[id_barang]["nama"]} telah dihapus")
-        del my_dict[id_barang]
-        return
+        print(f"Ketemu!, {id_barang} {my_dict[id_barang]["nama"]}")
+
+        # pilihan untuk membatalkan hapus
+        while attempt > 0:
+            pilihan = input("apakah ingin dihapus ? [Y/N]").upper()
+            if pilihan == "Y":
+                print(f"berhasil!, {id_barang} {my_dict[id_barang]["nama"]} dihapus")
+                del my_dict[id_barang]
+                break
+            elif pilihan == "N":
+                print("dibatalkan")
+                break
+            else :
+                if attempt == 0:
+                    print("percobaan habis, silakan ulang dari awal")
+                    return
+                else :
+                    attempt -= 1
+                    print(f"gagal!, input invalid. percobaan tersisa : {attempt}")
+                    print()
 
 
 def f_tjumlah():
-    # deklarasi variabel attempt
     attempt = 3
 
     # validasi jika ID barang ada di list
@@ -143,7 +171,7 @@ def f_tjumlah():
             try:
                 temp_jumlah = int(input("Masukkan jumlah: "))
                 my_dict[id_barang]["jumlah"] += temp_jumlah
-                print(f"{my_dict[id_barang]["nama"]} ditambahkan {temp_jumlah} Unit")
+                print(f"berhasil!, {my_dict[id_barang]["nama"]} ditambahkan {temp_jumlah} Unit")
                 break
 
             # jika memasukan selain angka
@@ -154,10 +182,11 @@ def f_tjumlah():
                     return
                 else :
                     print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt}")
+                    print()
 
    # kasus jika ID barang tidak ketemu
     else:
-        print("Barang tidak ada")
+        print("gagal!, barang tidak ada")
 
 def f_kjumlah():
     # deklarasi variabe attempt
@@ -184,11 +213,12 @@ def f_kjumlah():
                             return
                         else:
                             print(f"gagal!, barang tidak mencukupi, sisa : {my_dict[id_barang]["jumlah"]}. percobaan tersisa : {attempt}")
+                            print()
                         continue
 
                     else :
                         my_dict[id_barang]["jumlah"] -= temp_jumlah
-                        print(f"{my_dict[id_barang]["nama"]} dikurang {temp_jumlah} Unit")
+                        print(f"berhasil!, {my_dict[id_barang]["nama"]} dikurang {temp_jumlah} Unit")
                     break
 
                 # jika memasukan selain angka
@@ -199,6 +229,7 @@ def f_kjumlah():
                         return
                     else :
                         print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt}")
+                        print()
 
         # jika jumlah barang = 0
         else:
@@ -207,7 +238,7 @@ def f_kjumlah():
 
     # kasus jika ID barang tidak ketemu
     else:
-        print("barang tidak ada")
+        print("gagal!, barang tidak ada")
 
 def simpan_csv(data):
 
@@ -278,12 +309,11 @@ while pilihan_out != "X":
 
         # keluar dari menu mengedit jumlah barang
         elif pilihan_in == "X":
-            print()
-            print()
+            print("dibatalkan")
 
         # jika memasukan selain dari opsi edit jumlah
         else :
-            print(f"opsi {pilihan_in} invalid")
+            print("gagal!, opsi invalid")
         print()
 
     # menambahkan barang baru
@@ -300,7 +330,7 @@ while pilihan_out != "X":
 
     # jika memasukan opsi diluar menu utama
     else:
-        print(f"opsi {pilihan_out} itu invalid")
+        print("gagal!, opsi invalid")
         print()
 
     pilihan_out = pil_outer()
