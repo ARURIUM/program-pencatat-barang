@@ -2,26 +2,65 @@
 
 def pil_outer():
     pilihan_outer = input(
-        "Opsi: Edit [E] / Tambah [T] / Hapus [H] / Keluar [X] "
+        "opsi: Edit barang [E] / Tambah barang [T] / Hapus barang [H] / Keluar [X] "
     )
     pilihan_outer = pilihan_outer.upper()
     return pilihan_outer
 
 def pil_inner():
     pilihan_inner = input(
-        "Opsi : Tambah [T] / Hapus [H] "
+        "jumlah barang : Tambah [T] / Kurang [K] / Keluar [X]"
     )
     pilihan_inner = pilihan_inner.upper()
     return pilihan_inner
 
 def f_tambah():
+    # deklarasi awal variabel
+    attemp_jum = 3
+    attemp_har = 3
+    jumlah = None
+    harga = None
+
+    # Validasi jika barang sudah ada
     id_barang = input("Masukan ID Baru : ")
     if id_barang in my_dict:
         print("barang sudah ada")
+        return
+
     else :
         nama = input("masukan nama : ")
-        jumlah = int(input("masukan jumlah : "))
-        harga = int(input("masukan harga : "))
+
+        # input jumlah
+        while attemp_jum > 0:
+            try:
+                jumlah = int(input("Masukkan jumlah: "))
+                break
+            except ValueError:
+                attemp_jum = attemp_jum - 1
+                if attemp_jum == 0:
+                    print("percobaan habis, silakan ulang dari awal")
+                    return
+                else :
+                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attemp_jum}")
+        if jumlah is None:
+            return
+
+        # input harga
+        while attemp_har > 0:
+            try:
+                harga = int(input("Masukkan harga: "))
+                break
+            except ValueError:
+                attemp_har = attemp_har - 1
+                if attemp_har == 0:
+                    print("percobaan habis, silakan ulang dari awal")
+                    return
+                else :
+                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attemp_har}")
+        if harga is None:
+            return
+
+
         temp = {id_barang : {
             "nama" : nama,
             "jumlah" : jumlah,
@@ -69,20 +108,28 @@ my_dict = {
 pilihan_out = pil_outer()
 
 while pilihan_out != "X":
+
+    # mengedit barang dalam dict
     if pilihan_out == "E":
         pilihan_in = pil_inner()
         if pilihan_in == "T":
-            f_tambah()
-        elif pilihan_in == "H":
-            "belum"
+            print("Fungsi Tambah belum tersedia")
+        elif pilihan_in == "K":
+            print("Fungsi Kurang belum tersedia")
+        elif pilihan_in == "X":
+            print()
         else :
-            print(f"opsi invalid, {pilihan_out}")
+            print(f"opsi invalid, {pilihan_in}")
+
     elif pilihan_out == "T":
-        print(f"masuk T, {pilihan_out}")
+        f_tambah()
+
     elif pilihan_out == "H":
         print(f"masuk H, {pilihan_out}")
+
     else:
         print(f"opsi invalid, {pilihan_out}")
+
     pilihan_out = pil_outer()
 
 print("Selesai")
