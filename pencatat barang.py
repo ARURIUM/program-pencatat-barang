@@ -25,33 +25,34 @@ def f_tambah():
 # Dictionary sementara
 
 my_dict = {
-    089686598018 : {
+    "089686598018" : {
         "nama" : "Chitato Kecil Sapi Panggang",
         "jumlah" : 3,
         "harga" : 2000
-    }
+    },
 
-    089686605037 : {
-        "nama" : Jetz Coklat,
+    "089686605037" : {
+        "nama" : "Jetz Coklat",
         "jumlah" : 5,
         "harga" : 1500
-    }
+    },
 
-    089686732009 : {"nama" : Chitato Lite Rumput Laut,
+    "089686732009" : {"nama" : "Chitato Lite Rumput Laut",
         "jumlah" : 4,
         "harga" : 2000
-    }
+    },
 
-    8888166994430 : {
-        "nama" : Walens Choco Soes,
+    "8888166994430" : {
+        "nama" : "Walens Choco Soes",
         "jumlah" : 1,
         "harga" : 1500
-    }
-    8994834003370 : {
-        "nama" : Tictac Crunchy Stick,
+    },
+
+    "8994834003370" : {
+        "nama" : "Tictac Crunchy Stick",
         "jumlah" : 2,
         "harga" : 1500
-    }
+    },
 }
 
 # Main
