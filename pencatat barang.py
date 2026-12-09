@@ -1,7 +1,7 @@
-# Fungsi
 import csv
 
 def pil_outer():
+    # input menu utama
     pilihan_outer = input(
         "Menu utama: Edit jumlah [E] / Tambah barang [T] / Hapus barang [H] / Keluar [X] "
     )
@@ -9,6 +9,7 @@ def pil_outer():
     return pilihan_outer
 
 def pil_inner():
+    # input jumlah barang
     pilihan_inner = input(
         "jumlah barang : di Tambah [T] / di Kurang [K] / Keluar [X]"
     )
@@ -22,13 +23,15 @@ def f_tbarang():
     jumlah = None
     harga = None
 
-    # Validasi jika barang sudah ada
+    # validasi jika barang sudah ada
     id_barang = input("Masukan ID baru : ")
     if id_barang in my_dict:
         print("barang sudah ada")
         return
 
+    # menambahkan barang baru
     else :
+        # input nama
         nama = input("masukan nama : ")
 
         # input jumlah
@@ -36,6 +39,8 @@ def f_tbarang():
             try:
                 jumlah = int(input("masukkan jumlah: "))
                 break
+
+            # jika memasukan selain angka
             except ValueError:
                 attemp_jum = attemp_jum - 1
                 if attemp_jum == 0:
@@ -51,6 +56,8 @@ def f_tbarang():
             try:
                 harga = int(input("Masukkan harga: "))
                 break
+
+            # jika memasukan selain angka
             except ValueError:
                 attemp_har = attemp_har - 1
                 if attemp_har == 0:
@@ -74,12 +81,12 @@ def f_tbarang():
 def f_hbarang():
     id_barang = input("Masukan ID barang : ")
 
-    # kasus ngga ketemu
+    # kasus jika barang tdk ketemu
     if id_barang not in my_dict:
         print("barang tidak ada")
         return
 
-    #kasus ketemu
+    #kasus jika barang ketemu
     else :
         print(f"Ketemu!, {id_barang} {my_dict[id_barang]["nama"]} telah dihapus")
         del my_dict[id_barang]
@@ -87,53 +94,76 @@ def f_hbarang():
 
 
 def f_tjumlah():
-    attemp = 3
+    # deklarasi variabel attempt
+    attempt = 3
+
+    # validasi jika ID barang ada di list
     id_barang = input("Masukan ID barang : ")
     if id_barang in my_dict:
-        while attemp > 0:
+
+        # input jumlah yang akan ditambahkan
+        while attempt > 0:
             try:
                 temp_jumlah = int(input("Masukkan jumlah: "))
                 my_dict[id_barang]["jumlah"] += temp_jumlah
                 print(f"{my_dict[id_barang]["nama"]} ditambahkan {temp_jumlah} Unit")
                 break
+
+            # jika memasukan selain angka
             except ValueError:
-                attemp = attemp - 1
-                if attemp == 0:
+                attempt = attempt - 1
+                if attempt == 0:
                     print("percobaan habis, silakan ulang dari awal")
                     return
                 else :
-                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attemp}")
+                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt}")
+
+   # kasus jika ID barang tidak ketemu
     else:
         print("Barang tidak ada")
 
 def f_kjumlah():
-    attemp = 3
+    # deklarasi variabe attempt
+    attempt = 3
+
+    # validasi jika ID barang ada di list
     id_barang = input("Masukan ID barang : ")
     if id_barang in my_dict:
-        while attemp > 0:
+
+        # input jumlah yang akan dikurang
+        while attempt > 0:
             try:
                 temp_jumlah = int(input("Masukkan jumlah: "))
                 my_dict[id_barang]["jumlah"] -= temp_jumlah
                 print(f"{my_dict[id_barang]["nama"]} kurang {temp_jumlah} Unit")
                 break
+
+            # jika memasukan selain angka
             except ValueError:
-                attemp = attemp - 1
-                if attemp == 0:
+                attempt = attempt - 1
+                if attempt == 0:
                     print("percobaan habis, silakan ulang dari awal")
                     return
                 else :
-                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attemp}")
+                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt}")
+
+    # kasus jika ID barang tidak ketemu
     else:
         print("Barang tidak ada")
 
 def simpan_csv(data):
+
+    # membuka file data.csv dalam mode write
     with open("data.csv", "w", newline="", encoding="utf-8") as file:
         fieldnames = ["id_barang", "nama", "jumlah", "harga"]
 
+        # membuat objek DictWriter
         writer = csv.DictWriter(file, fieldnames=fieldnames)
 
+        # menuliskan nama kolom berdasarkan fieldnames
         writer.writeheader()
 
+        # melakukan iterasi dictionary & menulis data ke csv
         for id_barang, detail in data.items():
             writer.writerow({
                 "id_barang": id_barang,
@@ -143,11 +173,16 @@ def simpan_csv(data):
             })
 
 def baca_csv():
+    # membuat dictionary kosong
     data = {}
 
+    # membuka file data.csv dalam mode read
     with open("data.csv", "r", newline="", encoding="utf-8") as file:
+
+        # membuat objek DictReader
         reader = csv.DictReader(file)
 
+        # melakukan iterasi & memasukan data ke dictionary
         for row in reader:
             data[row["id_barang"]] = {
                 "nama": row["nama"],
@@ -157,7 +192,9 @@ def baca_csv():
 
     return data
 
-# Main
+# --- Main ---
+
+# memuat csv
 try:
     my_dict = baca_csv()
 except FileNotFoundError:
@@ -167,18 +204,26 @@ pilihan_out = pil_outer()
 
 while pilihan_out != "X":
 
-    # mengedit barang dalam dict
+    # mengedit barang
     if pilihan_out == "E":
         pilihan_in = pil_inner()
+
+        # menambahkan jumlah barang
         if pilihan_in == "T":
             f_tjumlah()
             simpan_csv(my_dict)
+
+        # mengurangi jumlah barang
         elif pilihan_in == "K":
             f_kjumlah()
             simpan_csv(my_dict)
+
+        # keluar dari menu mengedit jumlah barang
         elif pilihan_in == "X":
             print()
             print()
+
+        # jika memasukan selain dari opsi edit jumlah
         else :
             print(f"opsi {pilihan_in} invalid")
         print()
@@ -195,6 +240,7 @@ while pilihan_out != "X":
         simpan_csv(my_dict)
         print()
 
+    # jika memasukan opsi diluar menu utama
     else:
         print(f"opsi {pilihan_out} itu invalid")
         print()
