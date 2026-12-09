@@ -1,10 +1,18 @@
 # Fungsi
+
 def pil_outer():
     pilihan_outer = input(
-        "Pilih pilihan2 : Edit [E] / Tambah [T] / Hapus [H] / Keluar [X]"
+        "Opsi: Edit [E] / Tambah [T] / Hapus [H] / Keluar [X] "
     )
     pilihan_outer = pilihan_outer.upper()
     return pilihan_outer
+
+def pil_inner():
+    pilihan_inner = input(
+        "Opsi : Tambah [T] / Hapus [H] "
+    )
+    pilihan_inner = pilihan_inner.upper()
+    return pilihan_inner
 
 def f_tambah():
     id_barang = input("Masukan ID Baru : ")
@@ -20,7 +28,9 @@ def f_tambah():
             "harga" : harga
             }
         }
-        return my_dict.append(temp)
+        my_dict.update(temp)
+        print("telah ditambahkan : ")
+        print(temp)
 
 # Dictionary sementara
 
@@ -56,17 +66,23 @@ my_dict = {
 }
 
 # Main
-pilihan = pil_outer()
+pilihan_out = pil_outer()
 
-while pilihan != "X":
-    if pilihan == "E":
-        print(f"masuk E, {pilihan}")
-    elif pilihan == "T":
-        print(f"masuk T, {pilihan}")
-    elif pilihan == "H":
-        print(f"masuk H, {pilihan}")
+while pilihan_out != "X":
+    if pilihan_out == "E":
+        pilihan_in = pil_inner()
+        if pilihan_in == "T":
+            f_tambah()
+        elif pilihan_in == "H":
+            "belum"
+        else :
+            print(f"opsi invalid, {pilihan_out}")
+    elif pilihan_out == "T":
+        print(f"masuk T, {pilihan_out}")
+    elif pilihan_out == "H":
+        print(f"masuk H, {pilihan_out}")
     else:
-        print(f"opsi invalid, {pilihan}")
-    pilihan = pil_outer()
+        print(f"opsi invalid, {pilihan_out}")
+    pilihan_out = pil_outer()
 
 print("Selesai")
