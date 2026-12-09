@@ -2,14 +2,14 @@
 
 def pil_outer():
     pilihan_outer = input(
-        "opsi: Edit jumlah [E] / Tambah barang [T] / Hapus barang [H] / Keluar [X] "
+        "Menu utama: Edit jumlah [E] / Tambah barang [T] / Hapus barang [H] / Keluar [X] "
     )
     pilihan_outer = pilihan_outer.upper()
     return pilihan_outer
 
 def pil_inner():
     pilihan_inner = input(
-        "jumlah barang : Tambah [T] / Kurang [K] / Keluar [X]"
+        "jumlah barang : di Tambah [T] / di Kurang [K] / Keluar [X]"
     )
     pilihan_inner = pilihan_inner.upper()
     return pilihan_inner
@@ -22,7 +22,7 @@ def f_tbarang():
     harga = None
 
     # Validasi jika barang sudah ada
-    id_barang = input("Masukan ID Baru : ")
+    id_barang = input("Masukan ID baru : ")
     if id_barang in my_dict:
         print("barang sudah ada")
         return
@@ -33,7 +33,7 @@ def f_tbarang():
         # input jumlah
         while attemp_jum > 0:
             try:
-                jumlah = int(input("Masukkan jumlah: "))
+                jumlah = int(input("masukkan jumlah: "))
                 break
             except ValueError:
                 attemp_jum = attemp_jum - 1
@@ -68,8 +68,7 @@ def f_tbarang():
             }
         }
         my_dict.update(temp_list)
-        print("telah ditambahkan : ")
-        print(temp_list)
+        print(f"telah ditambahkan :\nID = {temp_list[id_barang]} \nnama = {temp_list[id_barang]["nama"]}\njumlah = {temp_list[id_barang]["jumlah"]}\nharga = {temp_list[id_barang]["harga"]}")
 
 def f_hbarang():
     id_barang = input("Masukan ID barang : ")
@@ -81,7 +80,7 @@ def f_hbarang():
 
     #kasus ketemu
     else :
-        print(f"Ketemu!, id {id_barang} telah dihapus")
+        print(f"Ketemu!, {id_barang} {my_dict[id_barang]["nama"]} telah dihapus")
         del my_dict[id_barang]
         return
 
