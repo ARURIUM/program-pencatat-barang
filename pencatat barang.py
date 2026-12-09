@@ -2,7 +2,7 @@
 
 def pil_outer():
     pilihan_outer = input(
-        "opsi: Edit barang [E] / Tambah barang [T] / Hapus barang [H] / Keluar [X] "
+        "opsi: Edit jumlah [E] / Tambah barang [T] / Hapus barang [H] / Keluar [X] "
     )
     pilihan_outer = pilihan_outer.upper()
     return pilihan_outer
@@ -14,7 +14,7 @@ def pil_inner():
     pilihan_inner = pilihan_inner.upper()
     return pilihan_inner
 
-def f_tambah():
+def f_tbarang():
     # deklarasi awal variabel
     attemp_jum = 3
     attemp_har = 3
@@ -60,7 +60,7 @@ def f_tambah():
         if harga is None:
             return
 
-
+        # memperbarui barang
         temp = {id_barang : {
             "nama" : nama,
             "jumlah" : jumlah,
@@ -70,6 +70,20 @@ def f_tambah():
         my_dict.update(temp)
         print("telah ditambahkan : ")
         print(temp)
+
+def f_hbarang():
+    id_barang = input("Masukan ID Barang : ")
+
+    # kasus ngga ketemu
+    if id_barang not in my_dict:
+        print("barang tidak ada")
+        return
+
+    #kasus ketemu
+    else :
+        print(f"Ketemu!, id {id_barang} telah dihapus")
+        del my_dict[id_barang]
+        return
 
 # Dictionary sementara
 
@@ -120,15 +134,21 @@ while pilihan_out != "X":
             print()
         else :
             print(f"opsi invalid, {pilihan_in}")
+        print()
 
+    # menambahkan barang baru
     elif pilihan_out == "T":
-        f_tambah()
+        f_tbarang()
+        print()
 
+    # menghapus barang yg sudah ada
     elif pilihan_out == "H":
-        print(f"masuk H, {pilihan_out}")
+        f_hbarang()
+        print()
 
     else:
         print(f"opsi invalid, {pilihan_out}")
+        print()
 
     pilihan_out = pil_outer()
 
