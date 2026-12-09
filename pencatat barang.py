@@ -61,18 +61,18 @@ def f_tbarang():
             return
 
         # memperbarui barang
-        temp = {id_barang : {
+        temp_list = {id_barang : {
             "nama" : nama,
             "jumlah" : jumlah,
             "harga" : harga
             }
         }
-        my_dict.update(temp)
+        my_dict.update(temp_list)
         print("telah ditambahkan : ")
-        print(temp)
+        print(temp_list)
 
 def f_hbarang():
-    id_barang = input("Masukan ID Barang : ")
+    id_barang = input("Masukan ID barang : ")
 
     # kasus ngga ketemu
     if id_barang not in my_dict:
@@ -84,6 +84,28 @@ def f_hbarang():
         print(f"Ketemu!, id {id_barang} telah dihapus")
         del my_dict[id_barang]
         return
+
+
+def f_tjumlah():
+    attemp = 3
+    id_barang = input("Masukan ID barang : ")
+    if id_barang in my_dict:
+        while attemp > 0:
+            try:
+                temp_jumlah = int(input("Masukkan jumlah: "))
+                my_dict[id_barang]["jumlah"] += temp_jumlah
+                print(f"{my_dict[id_barang]["nama"]} ditambahkan {temp_jumlah} Unit")
+                break
+            except ValueError:
+                attemp = attemp - 1
+                if attemp == 0:
+                    print("percobaan habis, silakan ulang dari awal")
+                    return
+                else :
+                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attemp}")
+    else:
+        print("Barang tidak ada")
+
 
 # Dictionary sementara
 
@@ -127,10 +149,11 @@ while pilihan_out != "X":
     if pilihan_out == "E":
         pilihan_in = pil_inner()
         if pilihan_in == "T":
-            print("Fungsi Tambah belum tersedia")
+            f_tjumlah()
         elif pilihan_in == "K":
             print("Fungsi Kurang belum tersedia")
         elif pilihan_in == "X":
+            print()
             print()
         else :
             print(f"opsi invalid, {pilihan_in}")
@@ -147,7 +170,7 @@ while pilihan_out != "X":
         print()
 
     else:
-        print(f"opsi invalid, {pilihan_out}")
+        print(f"opsi {pilihan_out} itu invalid")
         print()
 
     pilihan_out = pil_outer()
