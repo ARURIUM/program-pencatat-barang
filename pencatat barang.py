@@ -18,8 +18,8 @@ def pil_inner():
 
 def f_tbarang():
     # deklarasi awal variabel
-    attemp_jum = 3
-    attemp_har = 3
+    attempt_jum = 3
+    attempt_har = 3
     jumlah = None
     harga = None
 
@@ -35,36 +35,73 @@ def f_tbarang():
         nama = input("masukan nama : ")
 
         # input jumlah
-        while attemp_jum > 0:
+        while attempt_jum > 0:
             try:
                 jumlah = int(input("masukkan jumlah: "))
+
+                # guard agar jumlah >= 0
+                if jumlah < 0:
+                    attempt_jum -= 1
+
+                    if attempt_jum == 0:
+                        print("percobaan habis, silakan ulang dari awal")
+                        return
+                    else:
+                        print(f"jumlah tidak boleh negatif! silakan coba lagi. percobaan tersisa: {attempt_jum}")
+
+                    continue
                 break
 
             # jika memasukan selain angka
             except ValueError:
-                attemp_jum = attemp_jum - 1
-                if attemp_jum == 0:
+                attempt_jum -= 1
+                if attempt_jum == 0:
                     print("percobaan habis, silakan ulang dari awal")
                     return
                 else :
-                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attemp_jum}")
+                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt_jum}")
         if jumlah is None:
             return
 
         # input harga
-        while attemp_har > 0:
+        while attempt_har > 0:
             try:
                 harga = int(input("Masukkan harga: "))
+
+
+                # guard agar harga tidak 0
+                if harga == 0:
+                    attempt_har -= 1
+
+                    if attempt_jum == 0:
+                        print("percobaan habis, silakan ulang dari awal")
+                        return
+                    else:
+                        print(f"harga tidak boleh nol! silakan coba lagi. percobaan tersisa: {attempt_har}")
+
+                    continue
+
+                # guard agar harga > 0
+                if harga < 0:
+                    attempt_har -= 1
+
+                    if attempt_jum == 0:
+                        print("percobaan habis, silakan ulang dari awal")
+                        return
+                    else:
+                        print(f"harga tidak boleh negatif! silakan coba lagi. percobaan tersisa: {attempt_har}")
+
+                    continue
                 break
 
             # jika memasukan selain angka
             except ValueError:
-                attemp_har = attemp_har - 1
-                if attemp_har == 0:
+                attempt_har = attempt_har - 1
+                if attempt_har == 0:
                     print("percobaan habis, silakan ulang dari awal")
                     return
                 else :
-                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attemp_har}")
+                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt_har}")
         if harga is None:
             return
 
@@ -130,26 +167,47 @@ def f_kjumlah():
     id_barang = input("Masukan ID barang : ")
     if id_barang in my_dict:
 
-        # input jumlah yang akan dikurang
-        while attempt > 0:
-            try:
-                temp_jumlah = int(input("Masukkan jumlah: "))
-                my_dict[id_barang]["jumlah"] -= temp_jumlah
-                print(f"{my_dict[id_barang]["nama"]} kurang {temp_jumlah} Unit")
-                break
+        # guard agar barang yg dikurang harus > 0
+        if my_dict[id_barang]["jumlah"] > 0:
 
-            # jika memasukan selain angka
-            except ValueError:
-                attempt = attempt - 1
-                if attempt == 0:
-                    print("percobaan habis, silakan ulang dari awal")
-                    return
-                else :
-                    print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt}")
+            # input jumlah yang akan dikurang
+            while attempt > 0:
+                try:
+                    temp_jumlah = int(input("Masukkan jumlah: "))
+
+
+                    # guard agar jumlah tidak negatif
+                    if my_dict[id_barang]["jumlah"] < temp_jumlah:
+                        attempt -= 1
+                        if attempt == 0:
+                            print("percobaan habis, silakan ulang dari awal")
+                            return
+                        else:
+                            print(f"gagal!, barang tidak mencukupi, sisa : {my_dict[id_barang]["jumlah"]}. percobaan tersisa : {attempt}")
+                        continue
+
+                    else :
+                        my_dict[id_barang]["jumlah"] -= temp_jumlah
+                        print(f"{my_dict[id_barang]["nama"]} dikurang {temp_jumlah} Unit")
+                    break
+
+                # jika memasukan selain angka
+                except ValueError:
+                    attempt -= 1
+                    if attempt == 0:
+                        print("percobaan habis, silakan ulang dari awal")
+                        return
+                    else :
+                        print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt}")
+
+        # jika jumlah barang = 0
+        else:
+            print(f"gagal!, jumlah : {my_dict[id_barang]["jumlah"]}")
+            return
 
     # kasus jika ID barang tidak ketemu
     else:
-        print("Barang tidak ada")
+        print("barang tidak ada")
 
 def simpan_csv(data):
 
