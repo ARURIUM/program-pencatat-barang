@@ -3,7 +3,7 @@ import csv
 def pil_outer():
     # input menu utama
     pilihan_outer = input(
-        "Menu utama: Edit jumlah [E] / Tambah barang [T] / Hapus barang [H] / Keluar [X] "
+        "Menu utama: \nEdit jumlah [E] \nTambah barang [T] \nHapus barang [H] \nCari Barang [C] \nKeluar [X] "
     )
     pilihan_outer = pilihan_outer.upper()
     return pilihan_outer
@@ -281,6 +281,9 @@ def baca_csv():
 
     return data
 
+def f_cari():
+    print("fungsi cari")
+
 # --- Main ---
 
 # memuat csv
@@ -326,6 +329,11 @@ while pilihan_out != "X":
     elif pilihan_out == "H":
         f_hbarang()
         simpan_csv(my_dict)
+        print()
+
+    # fungsi mencari ID barang
+    elif pilihan_out == "C":
+        print(f"masuk C, {pilihan_out}")
         print()
 
     # jika memasukan opsi diluar menu utama
