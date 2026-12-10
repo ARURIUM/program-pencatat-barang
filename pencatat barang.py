@@ -170,9 +170,31 @@ def f_tjumlah():
         while attempt > 0:
             try:
                 temp_jumlah = int(input("Masukkan jumlah: "))
-                my_dict[id_barang]["jumlah"] += temp_jumlah
-                print(f"berhasil!, {my_dict[id_barang]["nama"]} ditambahkan {temp_jumlah} Unit")
-                break
+
+                # tolak jika jumlah nol
+                if temp_jumlah == 0:
+                    attempt -= 1
+                    if attempt == 0:
+                        print("percobaan habis, silakan ulang dari awal")
+                        return
+                    else :
+                        print(f"input tidak boleh nol! silakan coba lagi. percobaan tersisa : {attempt}")
+                        print()
+
+                # tolak jika jumlah negatif
+                elif temp_jumlah < 0:
+                    attempt = attempt - 1
+                    if attempt == 0:
+                        print("percobaan habis, silakan ulang dari awal")
+                        return
+                    else :
+                        print(f"input tidak boleh negatif! silakan coba lagi. percobaan tersisa : {attempt}")
+                        print()
+
+                else:
+                    my_dict[id_barang]["jumlah"] += temp_jumlah
+                    print(f"berhasil!, {my_dict[id_barang]["nama"]} ditambahkan {temp_jumlah} Unit")
+                    break
 
             # jika memasukan selain angka
             except ValueError:
@@ -204,22 +226,43 @@ def f_kjumlah():
                 try:
                     temp_jumlah = int(input("Masukkan jumlah: "))
 
+                    # mengecek jika jumlah dikurang sama dengan jumlah barang
+                    if my_dict[id_barang]["jumlah"] >= temp_jumlah:
+                        if attempt == 0:
+                            print("percobaan habis, silakan ulang dari awal")
+                            return
 
-                    # guard agar jumlah tidak negatif
-                    if my_dict[id_barang]["jumlah"] < temp_jumlah:
+                        # berhasil! jika jumlah dikurang sama dengan jumlah barang
+                        elif temp_jumlah == my_dict[id_barang]["jumlah"]:
+                            my_dict[id_barang]["jumlah"] -= temp_jumlah
+                            print(f"berhasil!, {my_dict[id_barang]["nama"]} dikurang {temp_jumlah} Unit")
+                            break
+
+                        # tolak jika jumlah nol
+                        elif temp_jumlah == 0:
+                             attempt -= 1
+                             print(f"input tidak boleh nol! silakan coba lagi. percobaan tersisa : {attempt}")
+                             print()
+
+                        # tolak jika jumlah negatif
+                        elif temp_jumlah < 0:
+                            attempt -= 1
+                            print(f"input tidak boleh negatif! silakan coba lagi. percobaan tersisa : {attempt}")
+                            print()
+
+                    # jika memasukan jumlah dikurang lebih dari jumlah barang
+                    elif my_dict[id_barang]["jumlah"] < temp_jumlah:
                         attempt -= 1
                         if attempt == 0:
                             print("percobaan habis, silakan ulang dari awal")
                             return
-                        else:
-                            print(f"gagal!, barang tidak mencukupi, sisa : {my_dict[id_barang]["jumlah"]}. percobaan tersisa : {attempt}")
-                            print()
-                        continue
+                        print(f"gagal!, barang tidak mencukupi, sisa : {my_dict[id_barang]["jumlah"]}. percobaan tersisa : {attempt}")
+                        print()
 
+                    # berhasil! jika tidak jumlah dikurang tidak negatif, tidak nol, tidak dikurang lebih dari jumlah barang
                     else :
                         my_dict[id_barang]["jumlah"] -= temp_jumlah
                         print(f"berhasil!, {my_dict[id_barang]["nama"]} dikurang {temp_jumlah} Unit")
-                    break
 
                 # jika memasukan selain angka
                 except ValueError:
@@ -231,9 +274,9 @@ def f_kjumlah():
                         print(f"input harus berupa angka! silakan coba lagi. percobaan tersisa : {attempt}")
                         print()
 
-        # jika jumlah barang = 0
+        # jika jumlah barang adalah 0
         else:
-            print(f"gagal!, jumlah : {my_dict[id_barang]["jumlah"]}")
+            print(f"gagal!,{my_dict[id_barang]["nama"]} kosong")
             return
 
     # kasus jika ID barang tidak ketemu
